@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba HTTPS</title>
+</head>
+<body>
+
+  <h1>Hola Mundo</h1>
+
+  <button onclick="obtenerNombre()">Obtener Nombre</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function obtenerNombre() {
+      fetch("https://localhost/nombre")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("resultado").innerText = data;
+        })
+        .catch(err => {
+          console.error("Error: ", err);
+          document.getElementById("resultado").innerText = "Error llamando al servicio HTTPS";
+        });
+    }
+  </script>
+
+</body>
+</html>
+
